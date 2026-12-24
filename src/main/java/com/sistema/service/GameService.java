@@ -45,4 +45,12 @@ public class GameService {
         gameRepository.deleteById(id);
     }
 
+    public List<Game> listarPorStatus(Status status){ //Lista do tipo Game, pq vai retornar varios
+        return gameRepository.findByStatus(status);
+    }
+
+    public List<Game> listarPorHoras(Double horas){
+        return gameRepository.findByHorasCampanhaLessThanEqual(horas);
+    }
+
 }
