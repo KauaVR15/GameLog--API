@@ -47,5 +47,15 @@ public class GameController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/status/{status}")
+    public ResponseEntity<List<Game>> listarPorStatus(@PathVariable Status status){
+        return ResponseEntity.ok(gameService.listarPorStatus(status));
+    }
+
+    @GetMapping("/horas")
+    public ResponseEntity<List<Game>> listarPorHoras(@RequestParam Double max){
+        return ResponseEntity.ok(gameService.listarPorHoras(max));
+    }
+
 
 }
